@@ -46,7 +46,8 @@ ATUALIZAÇÕES FUTURAS
   O site se atualiza sozinho em um ou dois minutos.
 
 FORMULÁRIO DE CONTATO
-- Na primeira mensagem enviada pelo site, o FormSubmit manda um e-mail
-  de ativação para oivasavio@gmail.com. Clique no link uma vez.
+- O formulário da página inicial envia as mensagens pelo serviço gratuito
+  Web3Forms (até 250 mensagens por mês), para o e-mail cadastrado lá.
+  Não é preciso fazer mais nada.
 
 Lattes: http://lattes.cnpq.br/6185711609578334

@@ -599,8 +599,8 @@ class Component extends DCLogic {
       enviarDireto: () => {
         const m = this.montar(); if (!m || this.state.enviando) return;
         this.setState({ enviando: true, falha: false, erro: false });
-        fetch('https://formsubmit.co/ajax/oivasavio@gmail.com', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({ nome: m.nome, email: m.email || 'não informado', interesse: m.interesse, mensagem: m.msg, _subject: 'Contato pelo site: ' + m.interesse, _template: 'table', _captcha: 'false' }) })
+        fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ access_key: '8975c768-635c-450d-beb8-b10085947dc3', subject: 'Contato pelo site: ' + m.interesse, from_name: 'Site profsavio.com', name: m.nome, email: m.email || undefined, interesse: m.interesse, message: m.msg, botcheck: false }) })
           .then((r) => r.json()).then((j) => { const ok = j && (j.success === true || j.success === 'true'); this.setState(ok ? { enviando: false, enviado: 'email' } : { enviando: false, falha: true }); })
           .catch(() => this.setState({ enviando: false, falha: true }));
       },
