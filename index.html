@@ -278,10 +278,11 @@ input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{out
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Mensagem<textarea id="contato-mensagem" rows="4" placeholder="Conte um pouco sobre o público, a data e o objetivo" style="padding: 14px; border-radius: 12px; border: 1px solid #3A5450; background: #0F1D1B; color: #FFFFFF; resize: vertical"></textarea></label>
 
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
-<button style="flex: 1 1 200px; background: #E3A83D; color: #0F1D1B; border: none; border-radius: 999px; padding: 15px 24px; font: inherit; font-weight: 600; cursor: pointer; min-height: 50px">Enviar por e-mail</button>
+<button style="flex: 1 1 200px; background: #E3A83D; color: #0F1D1B; border: none; border-radius: 999px; padding: 15px 24px; font: inherit; font-weight: 600; cursor: pointer; min-height: 50px">Enviar mensagem</button>
 <button style="flex: 1 1 200px; background: transparent; color: #FFFFFF; border: 1px solid #8A9C98; border-radius: 999px; padding: 15px 24px; font: inherit; font-weight: 600; cursor: pointer; min-height: 50px">Enviar pelo WhatsApp</button>
 </div>
-<p style="margin: 0; color: #9FB0AC; font-size: 13px">O botão abre o seu aplicativo de e-mail ou o WhatsApp com a mensagem já escrita; é só confirmar o envio.</p>
+
+<p style="margin: 0; color: #9FB0AC; font-size: 13px">A mensagem chega direto ao e-mail do Prof. Savio. Se preferir, use o WhatsApp.</p>
 </div>
 
 </div>
@@ -519,7 +520,7 @@ input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{out
 </div>
 <div style="flex: 1 1 440px; min-width: 0; background: #172926; border: 1px solid #2A3D39; border-radius: 28px; padding: 36px">
 <sc-if value="{{enviado}}" hint-placeholder-val="{{ false }}">
-<div style="padding: 32px 0; text-align: center"><h3 style="margin: 0 0 10px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.8rem">Quase lá!</h3><p style="margin: 0 0 12px; color: #B9C7C3">{{avisoEnvio}}</p><p style="margin: 0 0 22px; color: #B9C7C3; font-size: 15px">Se nada abriu, escreva direto para <a href="mailto:saviog@outlook.com" style="color: #F3D08A">saviog@outlook.com</a> ou chame no <a href="https://wa.me/5534991905115" style="color: #F3D08A">WhatsApp (34) 99190-5115</a>.</p><button onClick="{{reiniciar}}" style="background: transparent; color: #FFFFFF; border: 1px solid #4A605B; border-radius: 999px; padding: 10px 20px; font: inherit; cursor: pointer; min-height: 44px">Voltar ao formulário</button></div>
+<div style="padding: 32px 0; text-align: center"><h3 style="margin: 0 0 10px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.8rem">{{tituloEnvio}}</h3><p style="margin: 0 0 12px; color: #B9C7C3">{{avisoEnvio}}</p><p style="margin: 0 0 22px; color: #B9C7C3; font-size: 15px">Se precisar, escreva direto para <a href="mailto:saviog@outlook.com" style="color: #F3D08A">saviog@outlook.com</a> ou chame no <a href="https://wa.me/5534991905115" style="color: #F3D08A">WhatsApp (34) 99190-5115</a>.</p><button onClick="{{reiniciar}}" style="background: transparent; color: #FFFFFF; border: 1px solid #4A605B; border-radius: 999px; padding: 10px 20px; font: inherit; cursor: pointer; min-height: 44px">Voltar ao formulário</button></div>
 </sc-if>
 <sc-if value="{{formulario}}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; flex-direction: column; gap: 16px">
@@ -530,10 +531,11 @@ input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{out
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Mensagem<textarea id="contato-mensagem" rows="4" placeholder="Conte um pouco sobre o público, a data e o objetivo" style="padding: 14px; border-radius: 12px; border: 1px solid #3A5450; background: #0F1D1B; color: #FFFFFF; resize: vertical"></textarea></label>
 <sc-if value="{{erro}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; color: #F3D08A; font-size: 15px">Preencha pelo menos o seu nome e a mensagem.</p></sc-if>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
-<button onClick="{{porEmail}}" style="flex: 1 1 200px; background: #E3A83D; color: #0F1D1B; border: none; border-radius: 999px; padding: 15px 24px; font: inherit; font-weight: 600; cursor: pointer; min-height: 50px">Enviar por e-mail</button>
+<button onClick="{{enviarDireto}}" disabled="{{enviando}}" style="flex: 1 1 200px; background: #E3A83D; color: #0F1D1B; border: none; border-radius: 999px; padding: 15px 24px; font: inherit; font-weight: 600; cursor: pointer; min-height: 50px">{{rotuloEnviar}}</button>
 <button onClick="{{porWhatsApp}}" style="flex: 1 1 200px; background: transparent; color: #FFFFFF; border: 1px solid #8A9C98; border-radius: 999px; padding: 15px 24px; font: inherit; font-weight: 600; cursor: pointer; min-height: 50px">Enviar pelo WhatsApp</button>
 </div>
-<p style="margin: 0; color: #9FB0AC; font-size: 13px">O botão abre o seu aplicativo de e-mail ou o WhatsApp com a mensagem já escrita; é só confirmar o envio.</p>
+<sc-if value="{{falha}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; color: #F3D08A; font-size: 15px">Não foi possível enviar agora. Tente o WhatsApp ou escreva para <a href="mailto:saviog@outlook.com" style="color: #F3D08A">saviog@outlook.com</a>.</p></sc-if>
+<p style="margin: 0; color: #9FB0AC; font-size: 13px">A mensagem chega direto ao e-mail do Prof. Savio. Se preferir, use o WhatsApp.</p>
 </div>
 </sc-if>
 </div>
@@ -553,12 +555,12 @@ input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{out
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { servico: 0, passo: 0, enviado: false, erro: false };
+    this.state = { servico: 0, passo: 0, enviado: false, erro: false, enviando: false, falha: false };
     this.montar = () => {
       const v = (id) => { const e = document.getElementById(id); return e ? e.value.trim() : ''; };
       const nome = v('contato-nome'), email = v('contato-email'), interesse = v('contato-interesse') || 'Contato', msg = v('contato-mensagem');
       if (!nome || !msg) { this.setState({ erro: true }); return null; }
-      return { interesse, texto: 'Nome: ' + nome + (email ? '\nE-mail: ' + email : '') + '\nInteresse: ' + interesse + '\n\n' + msg };
+      return { nome, email, msg, interesse, texto: 'Nome: ' + nome + (email ? '\nE-mail: ' + email : '') + '\nInteresse: ' + interesse + '\n\n' + msg };
     };
     this.vidRef = (el) => { if (el) { el.muted = true; const p = el.play && el.play(); if (p && p.catch) p.catch(() => {}); } };
   }
@@ -589,10 +591,21 @@ class Component extends DCLogic {
       enviado: !!this.state.enviado,
       formulario: !this.state.enviado,
       erro: !!this.state.erro,
-      avisoEnvio: this.state.enviado === 'whatsapp' ? 'O WhatsApp foi aberto com a sua mensagem pronta. Confira e toque em enviar.' : 'O seu aplicativo de e-mail foi aberto com a mensagem pronta. Confira e clique em enviar.',
-      porEmail: () => { const m = this.montar(); if (!m) return; window.location.href = 'mailto:saviog@outlook.com?subject=' + encodeURIComponent('Contato pelo site: ' + m.interesse) + '&body=' + encodeURIComponent(m.texto); this.setState({ enviado: 'email', erro: false }); },
-      porWhatsApp: () => { const m = this.montar(); if (!m) return; const url = 'https://wa.me/5534991905115?text=' + encodeURIComponent('Olá, Prof. Savio! Vim pelo site.\n\n' + m.texto); const w = window.open(url, '_blank'); if (!w) window.location.href = url; this.setState({ enviado: 'whatsapp', erro: false }); },
-      reiniciar: () => this.setState({ enviado: false, erro: false })
+      enviando: !!this.state.enviando,
+      falha: !!this.state.falha,
+      rotuloEnviar: this.state.enviando ? 'Enviando…' : 'Enviar mensagem',
+      tituloEnvio: this.state.enviado === 'whatsapp' ? 'Quase lá!' : 'Mensagem enviada!',
+      avisoEnvio: this.state.enviado === 'whatsapp' ? 'O WhatsApp foi aberto com a sua mensagem pronta. Confira e toque em enviar.' : 'Obrigado pelo contato. A sua mensagem chegou ao e-mail do Prof. Savio, e a resposta vem em breve.',
+      enviarDireto: () => {
+        const m = this.montar(); if (!m || this.state.enviando) return;
+        this.setState({ enviando: true, falha: false, erro: false });
+        fetch('https://formsubmit.co/ajax/saviog@outlook.com', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ nome: m.nome, email: m.email || 'não informado', interesse: m.interesse, mensagem: m.msg, _subject: 'Contato pelo site: ' + m.interesse, _template: 'table', _captcha: 'false' }) })
+          .then((r) => r.json()).then((j) => { const ok = j && (j.success === true || j.success === 'true'); this.setState(ok ? { enviando: false, enviado: 'email' } : { enviando: false, falha: true }); })
+          .catch(() => this.setState({ enviando: false, falha: true }));
+      },
+      porWhatsApp: () => { const m = this.montar(); if (!m) return; const url = 'https://wa.me/5534991905115?text=' + encodeURIComponent('Olá, Prof. Savio! Vim pelo site.\n\n' + m.texto); const w = window.open(url, '_blank'); if (!w) window.location.href = url; this.setState({ enviado: 'whatsapp', erro: false, falha: false }); },
+      reiniciar: () => this.setState({ enviado: false, erro: false, falha: false })
     };
   }
 }
