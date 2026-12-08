@@ -289,5 +289,30 @@ class Component extends DCLogic {
 }
 DC.mount(Component);
 </script>
+<div id="cookie-banner" role="region" aria-label="Aviso de cookies" style="position:fixed;left:16px;right:16px;bottom:16px;z-index:50;max-width:720px;margin:0 auto;background:#0F1D1B;color:#FFFFFF;border:1px solid #2E4440;border-radius:18px;padding:16px 20px;display:none;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.5;box-shadow:0 8px 30px rgba(0,0,0,.25)">
+<span style="flex:1 1 300px">Usamos cookies do Google Analytics para medir as visitas e melhorar o site. Você aceita?</span>
+<span style="display:flex;gap:10px"><button type="button" data-a="nao" style="min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid #8A9C98;background:transparent;color:#FFFFFF;font:inherit;font-weight:600;cursor:pointer">Recusar</button><button type="button" data-a="sim" style="min-height:44px;padding:10px 18px;border-radius:999px;border:none;background:#E3A83D;color:#0F1D1B;font:inherit;font-weight:600;cursor:pointer">Aceitar</button></span>
+</div>
+<script>
+(function () {
+  var K = 'profsavio-cookies';
+  function carregar() {
+    if (window.__gaCarregado) return; window.__gaCarregado = true;
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    window.gtag = gtag; gtag('js', new Date());
+    var s = document.createElement('script'); s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-K62X5PJM';
+    document.head.appendChild(s);
+  }
+  var c = null; try { c = localStorage.getItem(K); } catch (e) {}
+  if (c === 'sim') { carregar(); return; }
+  if (c === 'nao') return;
+  var b = document.getElementById('cookie-banner'); if (!b) return;
+  b.style.display = 'flex';
+  b.querySelector('[data-a=sim]').onclick = function () { try { localStorage.setItem(K, 'sim'); } catch (e) {} b.style.display = 'none'; carregar(); };
+  b.querySelector('[data-a=nao]').onclick = function () { try { localStorage.setItem(K, 'nao'); } catch (e) {} b.style.display = 'none'; };
+})();
+</script>
 </body>
 </html>

@@ -529,7 +529,7 @@ input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{out
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Interesse
 <select id="contato-interesse" style="padding: 14px; border-radius: 12px; border: 1px solid #3A5450; background: #0F1D1B; color: #FFFFFF"><option>Palestra</option><option>Consultoria</option><option>Mentoria Liderança Gentificada</option><option>Mentoria em Oratória</option><option>Formação docente</option><option>Outro assunto</option></select></label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Mensagem<textarea id="contato-mensagem" rows="4" placeholder="Conte um pouco sobre o público, a data e o objetivo" style="padding: 14px; border-radius: 12px; border: 1px solid #3A5450; background: #0F1D1B; color: #FFFFFF; resize: vertical"></textarea></label>
-<sc-if value="{{erro}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; color: #F3D08A; font-size: 15px">Preencha pelo menos o seu nome e a mensagem.</p></sc-if>
+<sc-if value="{{erro}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; color: #F3D08A; font-size: 15px">Preencha o seu nome, um e-mail válido e uma mensagem com pelo menos 10 caracteres.</p></sc-if>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
 <button onClick="{{enviarDireto}}" disabled="{{enviando}}" style="flex: 1 1 200px; background: #E3A83D; color: #0F1D1B; border: none; border-radius: 999px; padding: 15px 24px; font: inherit; font-weight: 600; cursor: pointer; min-height: 50px">{{rotuloEnviar}}</button>
 <button onClick="{{porWhatsApp}}" style="flex: 1 1 200px; background: transparent; color: #FFFFFF; border: 1px solid #8A9C98; border-radius: 999px; padding: 15px 24px; font: inherit; font-weight: 600; cursor: pointer; min-height: 50px">Enviar pelo WhatsApp</button>
@@ -556,10 +556,11 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     this.state = { servico: 0, passo: 0, enviado: false, erro: false, enviando: false, falha: false };
-    this.montar = () => {
+    this.montar = (exigirEmail = true) => {
       const v = (id) => { const e = document.getElementById(id); return e ? e.value.trim() : ''; };
       const nome = v('contato-nome'), email = v('contato-email'), interesse = v('contato-interesse') || 'Contato', msg = v('contato-mensagem');
-      if (!nome || !msg) { this.setState({ erro: true }); return null; }
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+      if (nome.length < 2 || (exigirEmail && !emailOk) || msg.length < 10) { this.setState({ erro: true }); return null; }
       return { nome, email, msg, interesse, texto: 'Nome: ' + nome + (email ? '\nE-mail: ' + email : '') + '\nInteresse: ' + interesse + '\n\n' + msg };
     };
     this.vidRef = (el) => { if (el) { el.muted = true; const p = el.play && el.play(); if (p && p.catch) p.catch(() => {}); } };
@@ -600,16 +601,41 @@ class Component extends DCLogic {
         const m = this.montar(); if (!m || this.state.enviando) return;
         this.setState({ enviando: true, falha: false, erro: false });
         fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({ access_key: '8975c768-635c-450d-beb8-b10085947dc3', subject: 'Contato pelo site: ' + m.interesse, from_name: 'Site profsavio.com', name: m.nome, email: m.email || undefined, interesse: m.interesse, message: m.msg, botcheck: false }) })
+          body: JSON.stringify({ access_key: '8975c768-635c-450d-beb8-b10085947dc3', subject: 'Contato pelo site: ' + m.interesse, from_name: 'Site profsavio.com', name: m.nome, email: m.email, interesse: m.interesse, message: m.msg, botcheck: false }) })
           .then((r) => r.json()).then((j) => { const ok = j && (j.success === true || j.success === 'true'); this.setState(ok ? { enviando: false, enviado: 'email' } : { enviando: false, falha: true }); })
           .catch(() => this.setState({ enviando: false, falha: true }));
       },
-      porWhatsApp: () => { const m = this.montar(); if (!m) return; const url = 'https://wa.me/5534991905115?text=' + encodeURIComponent('Olá, Prof. Savio! Vim pelo site.\n\n' + m.texto); const w = window.open(url, '_blank'); if (!w) window.location.href = url; this.setState({ enviado: 'whatsapp', erro: false, falha: false }); },
+      porWhatsApp: () => { const m = this.montar(false); if (!m) return; const url = 'https://wa.me/5534991905115?text=' + encodeURIComponent('Olá, Prof. Savio! Vim pelo site.\n\n' + m.texto); const w = window.open(url, '_blank'); if (!w) window.location.href = url; this.setState({ enviado: 'whatsapp', erro: false, falha: false }); },
       reiniciar: () => this.setState({ enviado: false, erro: false, falha: false })
     };
   }
 }
 DC.mount(Component);
+</script>
+<div id="cookie-banner" role="region" aria-label="Aviso de cookies" style="position:fixed;left:16px;right:16px;bottom:16px;z-index:50;max-width:720px;margin:0 auto;background:#0F1D1B;color:#FFFFFF;border:1px solid #2E4440;border-radius:18px;padding:16px 20px;display:none;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.5;box-shadow:0 8px 30px rgba(0,0,0,.25)">
+<span style="flex:1 1 300px">Usamos cookies do Google Analytics para medir as visitas e melhorar o site. Você aceita?</span>
+<span style="display:flex;gap:10px"><button type="button" data-a="nao" style="min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid #8A9C98;background:transparent;color:#FFFFFF;font:inherit;font-weight:600;cursor:pointer">Recusar</button><button type="button" data-a="sim" style="min-height:44px;padding:10px 18px;border-radius:999px;border:none;background:#E3A83D;color:#0F1D1B;font:inherit;font-weight:600;cursor:pointer">Aceitar</button></span>
+</div>
+<script>
+(function () {
+  var K = 'profsavio-cookies';
+  function carregar() {
+    if (window.__gaCarregado) return; window.__gaCarregado = true;
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    window.gtag = gtag; gtag('js', new Date());
+    var s = document.createElement('script'); s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-K62X5PJM';
+    document.head.appendChild(s);
+  }
+  var c = null; try { c = localStorage.getItem(K); } catch (e) {}
+  if (c === 'sim') { carregar(); return; }
+  if (c === 'nao') return;
+  var b = document.getElementById('cookie-banner'); if (!b) return;
+  b.style.display = 'flex';
+  b.querySelector('[data-a=sim]').onclick = function () { try { localStorage.setItem(K, 'sim'); } catch (e) {} b.style.display = 'none'; carregar(); };
+  b.querySelector('[data-a=nao]').onclick = function () { try { localStorage.setItem(K, 'nao'); } catch (e) {} b.style.display = 'none'; };
+})();
 </script>
 </body>
 </html>
